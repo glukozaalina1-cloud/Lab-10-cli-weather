@@ -14,6 +14,7 @@ from weathercli.pipeline import WeatherPipeline
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """Разбирает аргументы командной строки."""
     parser = argparse.ArgumentParser(description="CLI-утилита для обработки числовых показаний метеостанции.", epilog="Пример: python main.py -i data/input.txt -m process --min-mm 10 -v")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-i", "--input", required=True, help="Путь к входному TXT-файлу.")
     parser.add_argument("-o", "--output", default="data/output.txt", help="Путь к выходному TXT-файлу (по умолчанию: data/output.txt).")
     parser.add_argument("-m", "--mode", choices=("process", "analyze", "stats"), default="process", help="Режим: обработка, анализ или статистика.")
