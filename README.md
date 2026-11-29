@@ -93,7 +93,7 @@ python3 -m unittest discover tests -v
 | 3 | Неверный формат или ошибка обработки |
 
 ## 11. Git и публикация
-Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы ветки `feature/refactoring` и `feature/cli`; обе слиты в `main` через PR [#1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1) и [#2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2). Исправления логирования и запуска тестов внесены через [PR #3](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/3). История проверяется командой `git log --graph --oneline --all`.
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы ветки `feature/refactoring` и `feature/cli`; обе слиты в `main` через PR [#1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1) и [#2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2). Исправления логирования и запуска тестов внесены через [PR #3](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/3). Итоговая документация и отчёт дополнительно обновлены через [PR #4](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/4). Полный отчёт с аргументами CLI, тестированием, негативными сценариями и примером журнала находится в [REPORT.md](REPORT.md). История проверяется командой `git log --graph --oneline --all`.
 
 ## 12. Автор
 **Зиганшина Алина Руслановна**, группа **ИТ-3**. GitHub: [glukozaalina1-cloud](https://github.com/glukozaalina1-cloud).
