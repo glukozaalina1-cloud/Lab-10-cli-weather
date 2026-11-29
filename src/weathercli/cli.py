@@ -30,7 +30,7 @@ def write_log(level: str, message: str) -> None:
     try:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open("a", encoding="utf-8") as log_file:
-            log_file.write(f"[{timestamp}] [{level}] {message}\\n")
+            log_file.write(f"[{timestamp}] [{level}] {message}" + chr(10))
     except OSError as exc:
         print(f"Предупреждение: не удалось записать журнал: {exc}", file=sys.stderr)
 
@@ -59,7 +59,7 @@ def load_data(path: Path) -> list[float]:
 def save_data(path: Path, data: list[float]) -> None:
     """Создаёт родительские каталоги и сохраняет числа в TXT-файл."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(f"{value}\\n" for value in data), encoding="utf-8")
+    path.write_text(chr(10).join(str(value) for value in data) + (chr(10) if data else ""), encoding="utf-8")
 
 def build_transformers(args: argparse.Namespace):
     """Собирает преобразователи ЛР №8 из заданных пользователем параметров."""
