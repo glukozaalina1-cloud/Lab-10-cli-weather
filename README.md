@@ -78,7 +78,7 @@ python -m unittest discover tests -v
 | 3 | Неверный формат или ошибка обработки |
 
 ## 11. Git и публикация
-Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. История: `git log --graph --oneline --all`.
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы ветки `feature/refactoring` и `feature/cli`; обе слиты в `main` через PR [#1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1) и [#2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2). История проверяется командой `git log --graph --oneline --all`.
 
 ## 12. Автор
 **Зиганшина Алина Руслановна**, группа **ИТ-3**. GitHub: [glukozaalina1-cloud](https://github.com/glukozaalina1-cloud).
