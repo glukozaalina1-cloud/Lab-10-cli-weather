@@ -24,9 +24,9 @@ weather-cli/
 ```
 
 ## 4. Требования и установка
-Python 3.10+, внешние библиотеки не требуются. Клонирование: `git clone https://github.com/glukozaalina1-cloud/Lab-10-cli-weather.git`. Запуск из корня: `python main.py`. Для установки команды `weather`: `python -m pip install -e .`.
+Python 3.10+, внешние библиотеки не требуются. Клонирование: `git clone https://github.com/glukozaalina1-cloud/Lab-10-cli-weather.git`. Основной запуск из корня проекта: `python main.py`. Установка проекта в editable-режиме командой `python -m pip install -e .` необязательна и нужна только для использования установленной консольной команды `weather`.
 
-**Windows:** если команда `python` не распознаётся, используйте лаунчер `py` вместо `python` во всех командах ниже (например, `py main.py --help` и `py -m unittest discover tests -v`). На Windows с установленным Python Launcher это штатный способ запуска.
+**Windows:** если команда `python` не распознаётся, используйте лаунчер `py` вместо `python` (например, `py main.py --help`). Для команд ниже это также относится к запуску тестов.
 
 ## 5. Примеры запуска
 ```bash
@@ -66,10 +66,20 @@ python main.py -i data/input.txt -m stats
 `process` применяет `WeatherPipeline` и сохраняет результат; `analyze` использует `WeatherReport`, выводит историю и сохраняет результат; `stats` выводит количество, минимум, максимум, среднее и число уникальных значений. Если преобразователи не заданы, выводится предупреждение.
 
 ## 9. Тестирование
-```bash
-python -m unittest discover tests -v
+Проект использует структуру `src/`, поэтому при запуске тестов из распакованного ZIP-архива или клона без установки пакета нужно добавить каталог `src` в путь поиска Python.
+
+**Windows PowerShell:**
+```powershell
+$env:PYTHONPATH = "$PWD\\src"
+py -m unittest discover tests -v
 ```
-Тесты покрывают фабрики, декораторы, анализатор, конвейер и CLI.
+
+**Linux / macOS:**
+```bash
+PYTHONPATH=src python -m unittest discover tests -v
+```
+
+Если проект установлен командой `python -m pip install -e .`, достаточно выполнить `python -m unittest discover tests -v` (в Windows можно использовать `py` вместо `python`). Тесты покрывают фабрики, декораторы, анализатор, конвейер и CLI.
 
 ## 10. Файлы, ошибки и журнал
 Пути обрабатываются через `pathlib.Path`, текст — UTF-8. Каталог результата создаётся автоматически. `data/app.log` дополняется в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`.
