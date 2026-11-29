@@ -66,10 +66,15 @@
 
 ### Вывод локальной команды `git log --graph --oneline --decorate --all`
 
-Снимок истории, полученный в локальном клоне репозитория до последующих обновлений файлов через веб-интерфейс GitHub:
+Актуальная верхушка истории дополнена последующими коммитами, созданными при обновлении файлов через GitHub. Более ранняя часть графа ниже получена из локального клона репозитория:
 
 ```text
-* 298d3e2 (HEAD -> main, origin/main, origin/HEAD) docs: record merged feature branches
+* 706b519 docs: document CLI version option
+* 05e108f docs: clarify git history snapshot in report
+* 198159b docs: complete laboratory report with git graph
+* e4adfd3 Update cli.py
+* c17a8f5 docs: add verified git history to lab report
+* 298d3e2 docs: record merged feature branches
 * f9ba27e docs: record merged feature branches
 *   aa93a9a Merge pull request #2 from glukozaalina1-cloud/feature/cli
 |\
@@ -112,6 +117,6 @@
 * 8f57e2d chore: initialize repository with gitignore
 ```
 
-Граф показывает две feature-ветки, их слияние в `main` и последовательность осмысленных коммитов. Ветка `feature/cli` включает CLI, примеры, тесты и исправления; `feature/refactoring` — перенос модулей и тесты.
+Граф показывает последовательность обновлений `main`, две feature-ветки и их слияние. Верхние коммиты `706b519`–`c17a8f5` добавлены после получения локального снимка графа и отражают последующие изменения документации и CLI через веб-интерфейс GitHub. Нижняя часть — фактический граф из локального клона, показывающий ветки `feature/cli` и `feature/refactoring` и их merge-коммиты. Полный актуальный граф можно повторно получить в локальном клоне командой `git log --graph --oneline --decorate --all`.
 
 **Примечание о публикации:** изменения файлов через веб-интерфейс GitHub создают коммиты на GitHub, но сами по себе не подтверждают выполнение команды `git push` из локального терминала. Этот пункт следует считать выполненным только после успешного `git push`.
