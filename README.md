@@ -70,7 +70,7 @@ python main.py -i data/input.txt -m stats
 
 **Windows PowerShell:**
 ```powershell
-$env:PYTHONPATH = "$PWD\\src"
+$env:PYTHONPATH = (Join-Path $PWD "src")
 py -m unittest discover tests -v
 ```
 
