@@ -1,5 +1,6 @@
 """Тесты класса WeatherPipeline."""
 import unittest
+import _bootstrap  # noqa: F401
 from weathercli.factories import create_rainfall_filter
 from weathercli.pipeline import WeatherPipeline
 
