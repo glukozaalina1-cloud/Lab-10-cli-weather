@@ -8,22 +8,40 @@
 **Формат:** TXT, одно число на строку; формат подходит для плоского списка чисел без дополнительных полей.
 
 ## Реализованные части
+
 1. Код четырёх заданий ЛР №8 распределён по подпакетам `factories`, `decorators`, `analyzers`, `pipeline`; настроены публичные экспорты.
 2. Создан CLI на `argparse`: режимы `process`, `analyze`, `stats`; аргументы `--min-mm`, `--reference`, `--to-fahrenheit`.
 3. Реализованы `pathlib`, UTF-8, создание каталогов, коды ошибок и журнал `data/app.log`.
-4. Репозиторий опубликован публично; ветки feature создаются и вливаются через Pull Request.
+4. Репозиторий опубликован публично; две feature-ветки слиты в `main` через Pull Request.
 
 ## Тестирование
-Команда: `python -m unittest discover tests -v`. Локально проверено **22 теста, OK**.
+
+Команда: `python -m unittest discover tests -v`. При проверке локальной копии и после клонирования репозитория на Windows пройдены **22 теста, OK**. В Windows для запуска использовалась команда `py -m unittest discover tests -v`.
 
 ## Проверка запуска
-Проверены `--help`, `process` с фильтром и `--verbose`, `analyze` с нормализацией, `process` с переводом в Фаренгейты и `stats`.
+
+Проверены:
+- справка CLI: `py main.py --help`;
+- `process` с фильтром и `--verbose`;
+- `analyze` с нормализацией давления;
+- `process` с переводом в Фаренгейты;
+- `stats`.
+
+После клонирования также проверено, что программа запускает справку и пакет доступен после установки проекта командой `py -m pip install -e .`.
 
 ## Негативные сценарии
-Локально проверены коды завершения: отсутствующий входной файл — `1`; путь-каталог — `1`; неверное число — `3`; ошибка записи (путь `/proc/...`) — `2`; пустой файл — `0`.
+
+Локально проверены коды завершения:
+- отсутствующий входной файл — `1`;
+- путь-каталог вместо входного файла — `1`;
+- неверный числовой формат — `3`;
+- ошибка записи (путь `/proc/...`) — `2`;
+- пустой файл — `0` с предупреждением в журнале.
 
 ## Пример журнала
+
 Ниже — реальные строки, полученные при локальных проверках:
+
 ```text
 [2026-11-29 06:38:30] [INFO] Загружен файл: data/input.txt (5 значений)
 [2026-11-29 06:38:30] [WARNING] Преобразователи не заданы; данные не изменены
@@ -35,9 +53,51 @@
 [2026-11-29 06:38:31] [INFO] Работа завершена успешно
 ```
 
+При дополнительной проверке на Windows журнал прочитан с явным указанием UTF-8; русские сообщения отображаются корректно.
+
 ## Git и публикация
-Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы две feature-ветки и слиты в `main` через Pull Request:
+
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather.
+
+Созданы две feature-ветки и слиты в `main` через Pull Request:
 - `feature/refactoring` → [PR #1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1), merge commit `9b37129`.
 - `feature/cli` → [PR #2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2), merge commit `aa93a9a`.
 
-Для вставки вывода именно локальной команды `git log --graph --oneline --all` клонируйте репозиторий и выполните её из его папки.
+### Фрагмент фактического вывода `git log --graph --oneline --decorate --all`
+
+Вывод получен из клонированного репозитория на локальном компьютере:
+
+```text
+* 298d3e2 (HEAD -> main, origin/main, origin/HEAD) docs: record merged feature branches
+* f9ba27e docs: record merged feature branches
+*   aa93a9a Merge pull request #2 from glukozaalina1-cloud/feature/cli
+|\
+| * 0b25030 (origin/feature/cli) fix: use real line breaks in CLI tests
+| * 764546f fix: correct newline handling in text files
+| * 11512b5 fix: correct newline handling in text files
+| * 073003b fix: correct newline handling in text files
+| * 37e9e22 fix: correct newline handling in text files
+| * e7f9c63 fix: correct newline handling in text files
+| * 11b48be docs: add laboratory report and verification results
+| * 2dad0d3 test: cover CLI modes and file error codes
+| * 034440b docs: add CLI demonstration script
+| * b88f4e3 chore: add temperature sample data
+| * 5a76e63 chore: add pressure sample data
+| * e85883d chore: add sample weather readings
+| * abaafdd build: add installable weather command
+| * fb82af8 feat: add executable main entry point
+| * 0cb16ba feat: add argparse CLI and file handling
+|/
+*   9b37129 Merge pull request #1 from glukozaalina1-cloud/feature/refactoring
+|\
+| * 2f5b558 test: cover WeatherPipeline processing
+| * 73b7873 test: cover WeatherReport analyzer
+| * 092a486 test: cover retry and call counter decorators
+| * 6cda4cc test: cover transformer factories
+| * 4dddeb8 test: configure test package imports
+| * 589ffb0 refactor: move WeatherPipeline into pipeline module
+| * 1cd6258 refactor: export weather pipeline
+...
+```
+
+В присланном выводе терминал показал только часть истории до коммита `1cd6258`; многоточие обозначает опущенное продолжение вывода, а не отсутствующие коммиты. В истории видны оба merge-коммита и обе feature-ветки.
