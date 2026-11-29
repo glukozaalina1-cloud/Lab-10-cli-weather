@@ -26,6 +26,8 @@ weather-cli/
 ## 4. Требования и установка
 Python 3.10+, внешние библиотеки не требуются. Клонирование: `git clone https://github.com/glukozaalina1-cloud/Lab-10-cli-weather.git`. Запуск из корня: `python main.py`. Для установки команды `weather`: `python -m pip install -e .`.
 
+**Windows:** если команда `python` не распознаётся, используйте лаунчер `py` вместо `python` во всех командах ниже (например, `py main.py --help` и `py -m unittest discover tests -v`). На Windows с установленным Python Launcher это штатный способ запуска.
+
 ## 5. Примеры запуска
 ```bash
 python main.py --help
