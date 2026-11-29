@@ -41,7 +41,8 @@ def load_data(path: Path) -> list[float]:
         raise FileNotFoundError(f"Входной файл не найден: {path}")
     if not path.is_file():
         raise IsADirectoryError(f"Указанный путь не является файлом: {path}")
-    content = path.read_text(encoding="utf-8")
+    # utf-8-sig удаляет необязательный BOM; файл с одним BOM считается пустым.
+    content = path.read_text(encoding="utf-8-sig")
     if not content.strip():
         print(f"Предупреждение: файл {path} пуст. Продолжаю с пустым набором данных.")
         write_log("WARNING", f"Входной файл пуст: {path}")
