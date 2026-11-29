@@ -64,20 +64,25 @@
 - `feature/refactoring` → [PR #1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1), merge commit `9b37129`.
 - `feature/cli` → [PR #2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2), merge commit `aa93a9a`.
 
-### Вывод локальной команды `git log --graph --oneline --decorate --all`
+### Актуальный вывод локальной команды `git log --graph --oneline --decorate --all`
 
-Актуальная верхушка истории дополнена последующими коммитами, созданными при обновлении файлов через GitHub. Более ранняя часть графа ниже получена из локального клона репозитория:
+Полный вывод получен в локальном клоне после успешного `git pull origin main`:
 
 ```text
-* 706b519 docs: document CLI version option
-* 05e108f docs: clarify git history snapshot in report
-* 198159b docs: complete laboratory report with git graph
-* e4adfd3 Update cli.py
-* c17a8f5 docs: add verified git history to lab report
+*   57a182e (HEAD -> main) Merge branch 'main' of https://github.com/glukozaalina1-cloud/Lab-10-cli-weather
+|\\
+| * 0bcd1b1 (origin/main, origin/HEAD) docs: refresh git history section
+| * 706b519 docs: document CLI version option
+| * 05e108f docs: clarify git history snapshot in report
+| * 198159b docs: complete laboratory report with git graph
+| * e4adfd3 Update cli.py
+| * c17a8f5 docs: add verified git history to lab report
+* | ba4609d feat: add CLI version option
+|/
 * 298d3e2 docs: record merged feature branches
 * f9ba27e docs: record merged feature branches
 *   aa93a9a Merge pull request #2 from glukozaalina1-cloud/feature/cli
-|\
+|\\
 | * 0b25030 (origin/feature/cli) fix: use real line breaks in CLI tests
 | * 764546f fix: correct newline handling in text files
 | * 11512b5 fix: correct newline handling in text files
@@ -95,7 +100,7 @@
 | * 0cb16ba feat: add argparse CLI and file handling
 |/
 *   9b37129 Merge pull request #1 from glukozaalina1-cloud/feature/refactoring
-|\
+|\\
 | * 2f5b558 (origin/feature/refactoring) test: cover WeatherPipeline processing
 | * 73b7873 test: cover WeatherReport analyzer
 | * 092a486 test: cover retry and call counter decorators
@@ -117,6 +122,6 @@
 * 8f57e2d chore: initialize repository with gitignore
 ```
 
-Граф показывает последовательность обновлений `main`, две feature-ветки и их слияние. Верхние коммиты `706b519`–`c17a8f5` добавлены после получения локального снимка графа и отражают последующие изменения документации и CLI через веб-интерфейс GitHub. Нижняя часть — фактический граф из локального клона, показывающий ветки `feature/cli` и `feature/refactoring` и их merge-коммиты. Полный актуальный граф можно повторно получить в локальном клоне командой `git log --graph --oneline --decorate --all`.
+В локальном графе видны актуальная вершина `main` (`57a182e`), синхронизированная удалённая ветка `origin/main` (`0bcd1b1`), локальный коммит добавления версии CLI (`ba4609d`), две feature-ветки и оба merge-коммита. Коммит `57a182e` создан локальной командой `git pull` при объединении локальной и удалённой истории.
 
-**Примечание о публикации:** изменения файлов через веб-интерфейс GitHub создают коммиты на GitHub, но сами по себе не подтверждают выполнение команды `git push` из локального терминала. Этот пункт следует считать выполненным только после успешного `git push`.
+**Примечание о публикации:** `ba4609d` присутствует в локальной истории, но пока не подтверждён как отправленный в удалённый репозиторий. Для выполнения требования о настоящем `git push` необходимо успешно отправить локальную ветку и проверить, что удалённый `main` содержит этот коммит.
