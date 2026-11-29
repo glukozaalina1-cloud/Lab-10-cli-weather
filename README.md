@@ -29,6 +29,7 @@ Python 3.10+, внешние библиотеки не требуются. Кл�
 ## 5. Примеры запуска
 ```bash
 python main.py --help
+python main.py --version
 python main.py -i data/input.txt -m process --min-mm 10 -v
 python main.py -i data/pressure.txt -m process --reference 1000
 python main.py -i data/temperature.txt -m process --to-fahrenheit
@@ -54,6 +55,7 @@ python main.py -i data/input.txt -m stats
 | `-o`, `--output` | str | `data/output.txt` | Файл результата |
 | `-m`, `--mode` | выбор | `process` | `process`, `analyze`, `stats` |
 | `-v`, `--verbose` | флаг | выключен | Промежуточные шаги конвейера |
+| `--version` | флаг | — | Показать версию программы и завершить работу |
 | `--min-mm` | float | не задан | Фильтр: оставить значения не ниже порога |
 | `--reference` | float | не задан | Вычесть опорное значение из каждого значения |
 | `--to-fahrenheit` | флаг | выключен | Перевод Цельсия в Фаренгейты |
