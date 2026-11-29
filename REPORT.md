@@ -66,7 +66,7 @@
 
 ### Вывод локальной команды `git log --graph --oneline --decorate --all`
 
-Фрагмент истории, полученный в локальном клоне репозитория:
+Снимок истории, полученный в локальном клоне репозитория до последующих обновлений файлов через веб-интерфейс GitHub:
 
 ```text
 * 298d3e2 (HEAD -> main, origin/main, origin/HEAD) docs: record merged feature branches
