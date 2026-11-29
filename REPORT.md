@@ -8,22 +8,41 @@
 **Формат:** TXT, одно число на строку; формат подходит для плоского списка чисел без дополнительных полей.
 
 ## Реализованные части
+
 1. Код четырёх заданий ЛР №8 распределён по подпакетам `factories`, `decorators`, `analyzers`, `pipeline`; настроены публичные экспорты.
-2. Создан CLI на `argparse`: режимы `process`, `analyze`, `stats`; аргументы `--min-mm`, `--reference`, `--to-fahrenheit`.
+2. Создан CLI на `argparse`: режимы `process`, `analyze`, `stats`; аргументы `--min-mm`, `--reference`, `--to-fahrenheit`, `--version`.
 3. Реализованы `pathlib`, UTF-8, создание каталогов, коды ошибок и журнал `data/app.log`.
-4. Репозиторий опубликован публично; ветки feature создаются и вливаются через Pull Request.
+4. Репозиторий опубликован публично; две feature-ветки слиты в `main` через Pull Request.
 
 ## Тестирование
-Команда: `python -m unittest discover tests -v`. Локально проверено **22 теста, OK**.
+
+Команда: `py -m unittest discover tests -v`. При проверке локальной копии и после клонирования репозитория на Windows пройдены **22 теста, OK**.
 
 ## Проверка запуска
-Проверены `--help`, `process` с фильтром и `--verbose`, `analyze` с нормализацией, `process` с переводом в Фаренгейты и `stats`.
+
+Проверены:
+- справка CLI: `py main.py --help`;
+- версия CLI: `py main.py --version` (вывод: `main.py 1.0.0`);
+- `process` с фильтром и `--verbose`;
+- `analyze` с нормализацией давления;
+- `process` с переводом в Фаренгейты;
+- `stats`.
+
+После клонирования также проверено, что программа запускает справку и пакет доступен после установки проекта командой `py -m pip install -e .`.
 
 ## Негативные сценарии
-Локально проверены коды завершения: отсутствующий входной файл — `1`; путь-каталог — `1`; неверное число — `3`; ошибка записи (путь `/proc/...`) — `2`; пустой файл — `0`.
+
+Локально проверены коды завершения:
+- отсутствующий входной файл — `1`;
+- путь-каталог вместо входного файла — `1`;
+- неверный числовой формат — `3`;
+- ошибка записи (путь `/proc/...`) — `2`;
+- пустой файл — `0` с предупреждением в журнале.
 
 ## Пример журнала
+
 Ниже — реальные строки, полученные при локальных проверках:
+
 ```text
 [2026-11-29 06:38:30] [INFO] Загружен файл: data/input.txt (5 значений)
 [2026-11-29 06:38:30] [WARNING] Преобразователи не заданы; данные не изменены
@@ -35,9 +54,69 @@
 [2026-11-29 06:38:31] [INFO] Работа завершена успешно
 ```
 
+При дополнительной проверке на Windows журнал прочитан с явным указанием UTF-8; русские сообщения отображаются корректно.
+
 ## Git и публикация
-Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы две feature-ветки и слиты в `main` через Pull Request:
+
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather.
+
+Созданы две feature-ветки и слиты в `main` через Pull Request:
 - `feature/refactoring` → [PR #1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1), merge commit `9b37129`.
 - `feature/cli` → [PR #2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2), merge commit `aa93a9a`.
 
-Для вставки вывода именно локальной команды `git log --graph --oneline --all` клонируйте репозиторий и выполните её из его папки.
+### Вывод локальной команды `git log --graph --oneline --decorate --all`
+
+Актуальная верхушка истории дополнена последующими коммитами, созданными при обновлении файлов через GitHub. Более ранняя часть графа ниже получена из локального клона репозитория:
+
+```text
+* 706b519 docs: document CLI version option
+* 05e108f docs: clarify git history snapshot in report
+* 198159b docs: complete laboratory report with git graph
+* e4adfd3 Update cli.py
+* c17a8f5 docs: add verified git history to lab report
+* 298d3e2 docs: record merged feature branches
+* f9ba27e docs: record merged feature branches
+*   aa93a9a Merge pull request #2 from glukozaalina1-cloud/feature/cli
+|\
+| * 0b25030 (origin/feature/cli) fix: use real line breaks in CLI tests
+| * 764546f fix: correct newline handling in text files
+| * 11512b5 fix: correct newline handling in text files
+| * 073003b fix: correct newline handling in text files
+| * 37e9e22 fix: correct newline handling in text files
+| * e7f9c63 fix: correct newline handling in text files
+| * 11b48be docs: add laboratory report and verification results
+| * 2dad0d3 test: cover CLI modes and file error codes
+| * 034440b docs: add CLI demonstration script
+| * b88f4e3 chore: add temperature sample data
+| * 5a76e63 chore: add pressure sample data
+| * e85883d chore: add sample weather readings
+| * abaafdd build: add installable weather command
+| * fb82af8 feat: add executable main entry point
+| * 0cb16ba feat: add argparse CLI and file handling
+|/
+*   9b37129 Merge pull request #1 from glukozaalina1-cloud/feature/refactoring
+|\
+| * 2f5b558 (origin/feature/refactoring) test: cover WeatherPipeline processing
+| * 73b7873 test: cover WeatherReport analyzer
+| * 092a486 test: cover retry and call counter decorators
+| * 6cda4cc test: cover transformer factories
+| * 4dddeb8 test: configure test package imports
+| * 589ffb0 refactor: move WeatherPipeline into pipeline module
+| * 1cd6258 refactor: export weather pipeline
+| * 18a57ad refactor: move WeatherReport into analyzers module
+| * 077561d refactor: export weather analyzer
+| * fb60f97 refactor: move decorators into decorators module
+| * 732923d refactor: export public decorators
+| * 9bd02c1 refactor: move closure factories into factories module
+| * f234e5f refactor: export public transformer factories
+| * 0acbf10 refactor: create weathercli package
+|/
+* 14fbf0e chore: declare project dependencies
+* 1be2bb8 docs: add project overview and usage instructions
+* 6b52aac chore: add MIT license
+* 8f57e2d chore: initialize repository with gitignore
+```
+
+Граф показывает последовательность обновлений `main`, две feature-ветки и их слияние. Верхние коммиты `706b519`–`c17a8f5` добавлены после получения локального снимка графа и отражают последующие изменения документации и CLI через веб-интерфейс GitHub. Нижняя часть — фактический граф из локального клона, показывающий ветки `feature/cli` и `feature/refactoring` и их merge-коммиты. Полный актуальный граф можно повторно получить в локальном клоне командой `git log --graph --oneline --decorate --all`.
+
+**Примечание о публикации:** изменения файлов через веб-интерфейс GitHub создают коммиты на GitHub, но сами по себе не подтверждают выполнение команды `git push` из локального терминала. Этот пункт следует считать выполненным только после успешного `git push`.
