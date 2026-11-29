@@ -72,7 +72,7 @@ class TestFileHandling(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "input.txt"
             output = Path(directory) / "output.txt"
-            source.write_text("0\\n10", encoding="utf-8")
+            source.write_text(chr(10).join(["0", "10"]), encoding="utf-8")
             with patch("weathercli.cli.write_log") as logger:
                 code = main([
                     "-i", str(source), "-o", str(output),
@@ -86,7 +86,7 @@ class TestFileHandling(unittest.TestCase):
     def test_stats_logs_each_metric(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "input.txt"
-            source.write_text("1\\n2\\n2", encoding="utf-8")
+            source.write_text(chr(10).join(["1", "2", "2"]), encoding="utf-8")
             with patch("weathercli.cli.write_log") as logger:
                 code = main(["-i", str(source), "-m", "stats"])
             self.assertEqual(code, 0)
