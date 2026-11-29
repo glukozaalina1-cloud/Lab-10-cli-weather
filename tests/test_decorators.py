@@ -1,5 +1,6 @@
 """Тесты декораторов."""
 import unittest
+import _bootstrap  # noqa: F401
 from weathercli.decorators import count_calls, retry
 
 class TestDecorators(unittest.TestCase):
