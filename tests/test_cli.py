@@ -34,6 +34,18 @@ class TestFileHandling(unittest.TestCase):
             path.write_text("", encoding="utf-8")
             self.assertEqual(load_data(path), [])
 
+    def test_load_data_bom_only_file_is_empty(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "empty-bom.txt"
+            path.write_text("", encoding="utf-8-sig")
+            self.assertEqual(load_data(path), [])
+
+    def test_load_data_reads_utf8_bom_before_numbers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bom-input.txt"
+            path.write_text("1.5\n2\n", encoding="utf-8-sig")
+            self.assertEqual(load_data(path), [1.5, 2.0])
+
     def test_load_data_directory_path(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(IsADirectoryError):
@@ -66,7 +78,6 @@ class TestFileHandling(unittest.TestCase):
             output_dir.mkdir()
             with patch("weathercli.cli.write_log"):
                 self.assertEqual(main(["-i", str(source), "-o", str(output_dir)]), 2)
-
 
     def test_process_logs_each_transformer_and_intermediate_size(self):
         with tempfile.TemporaryDirectory() as directory:
