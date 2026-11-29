@@ -83,7 +83,7 @@ python3 -m unittest discover tests -v
 Установка `python -m pip install -e .` необязательна и нужна только для дополнительной консольной команды `weather`; для выполнения инструкций этой лабораторной она не требуется.
 
 ## 10. Файлы, ошибки и журнал
-Пути обрабатываются через `pathlib.Path`, текст — UTF-8. Каталог результата создаётся автоматически. `data/app.log` дополняется в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`.
+Пути обрабатываются через `pathlib.Path`, текст — UTF-8. Каталог результата создаётся автоматически. `data/app.log` дополняется в формате `[YYYY-MM-DD HH:MM:SS] [LEVEL] сообщение`. В `process` и `analyze` журналируются каждый преобразователь и количество значений после него; в `stats` — все рассчитанные показатели. При запуске без преобразователей записывается предупреждение.
 
 | Код | Значение |
 |---:|---|
@@ -93,7 +93,7 @@ python3 -m unittest discover tests -v
 | 3 | Неверный формат или ошибка обработки |
 
 ## 11. Git и публикация
-Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы ветки `feature/refactoring` и `feature/cli`; обе слиты в `main` через PR [#1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1) и [#2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2). История проверяется командой `git log --graph --oneline --all`.
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы ветки `feature/refactoring` и `feature/cli`; обе слиты в `main` через PR [#1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1) и [#2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2). Исправления логирования и запуска тестов внесены через [PR #3](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/3). История проверяется командой `git log --graph --oneline --all`.
 
 ## 12. Автор
 **Зиганшина Алина Руслановна**, группа **ИТ-3**. GitHub: [glukozaalina1-cloud](https://github.com/glukozaalina1-cloud).
