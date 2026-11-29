@@ -80,20 +80,34 @@ def mode_process(data: list[float], args: argparse.Namespace) -> list[float]:
         print("Предупреждение: фильтры не заданы — возвращаю исходные данные.")
         write_log("WARNING", "Преобразователи не заданы; данные не изменены")
         return data
+    logged_transformers = []
     for transformer in transformers:
-        write_log("INFO", f"Применён преобразователь: {transformer.__name__}")
-    result = WeatherPipeline(transformers).process(data, verbose=args.verbose)
-    write_log("INFO", f"Объём после обработки: {len(result)} значений")
-    return result
+        def logged_step(values: list[float], current=transformer) -> list[float]:
+            write_log("INFO", f"Применён преобразователь: {current.__name__}")
+            result = current(values)
+            write_log(
+                "INFO",
+                f"Объём после преобразователя {current.__name__}: {len(result)} значений",
+            )
+            return result
+
+        logged_step.__name__ = transformer.__name__
+        logged_transformers.append(logged_step)
+    return WeatherPipeline(logged_transformers).process(data, verbose=args.verbose)
 
 def mode_analyze(data: list[float], args: argparse.Namespace) -> list[float]:
     """Применяет преобразователи через класс-анализатор и показывает историю."""
     report = WeatherReport(data)
     for transformer in build_transformers(args):
+        write_log("INFO", f"Анализатор применил преобразователь: {transformer.__name__}")
         report(transformer)
-        write_log("INFO", f"Анализатор применил: {transformer.__name__}")
+        write_log(
+            "INFO",
+            f"Объём после преобразователя {transformer.__name__}: {len(report)} значений",
+        )
     if not report.history():
         print("Предупреждение: преобразователи не заданы — данные не изменены.")
+        write_log("WARNING", "Преобразователи не заданы; анализ выполнен без изменений")
     print(report)
     print(f"Количество значений: {len(report)}")
     print(f"История преобразований: {report.history()}")
@@ -108,6 +122,7 @@ def mode_stats(data: list[float]) -> list[float]:
         stats = {"count": len(data), "min": min(data), "max": max(data), "mean": sum(data) / len(data), "unique": len(set(data))}
     for name, value in stats.items():
         print(f"  {name}: {value}")
+        write_log("INFO", f"Статистика {name}: {value}")
     return data
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -115,6 +130,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     write_log("INFO", f"Запуск weathercli версии {__version__}")
     write_log("INFO", f"Аргументы: {vars(args)}")
+    write_log("INFO", f"Выбран режим работы: {args.mode}")
     try:
         input_path = Path(args.input)
         data = load_data(input_path)

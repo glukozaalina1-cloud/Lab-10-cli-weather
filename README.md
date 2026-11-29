@@ -70,15 +70,15 @@ python main.py -i data/input.txt -m stats
 
 **Windows PowerShell:**
 ```powershell
-py -m unittest discover -s tests -t . -v
+py -m unittest discover tests -v
 ```
 
 **Linux / macOS:**
 ```bash
-python3 -m unittest discover -s tests -t . -v
+python3 -m unittest discover tests -v
 ```
 
-Параметр `-t .` запускает тесты как пакет `tests` и загружает `tests/__init__.py`, который добавляет каталог `src` в путь поиска Python. Поэтому команда работает непосредственно после клонирования репозитория. Тесты покрывают фабрики, декораторы, анализатор, конвейер и CLI.
+Вспомогательный модуль `tests/_bootstrap.py` добавляет каталог `src` в путь поиска Python. Поэтому указанная в задании команда работает непосредственно после клонирования репозитория. Тесты покрывают фабрики, декораторы, анализатор, конвейер и CLI.
 
 Установка `python -m pip install -e .` необязательна и нужна только для дополнительной консольной команды `weather`; для выполнения инструкций этой лабораторной она не требуется.
 

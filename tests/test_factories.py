@@ -1,5 +1,6 @@
 """Тесты фабрик-преобразователей."""
 import unittest
+import _bootstrap  # noqa: F401
 from weathercli.factories import create_celsius_to_fahrenheit, create_pipeline, create_pressure_normalizer, create_rainfall_filter
 
 class TestFactories(unittest.TestCase):

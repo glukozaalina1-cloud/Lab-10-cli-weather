@@ -1,5 +1,6 @@
 """Тесты класса WeatherReport."""
 import unittest
+import _bootstrap  # noqa: F401
 from weathercli.analyzers import WeatherReport
 from weathercli.factories import create_rainfall_filter
 
