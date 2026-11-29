@@ -10,18 +10,19 @@
 ## Реализованные части
 
 1. Код четырёх заданий ЛР №8 распределён по подпакетам `factories`, `decorators`, `analyzers`, `pipeline`; настроены публичные экспорты.
-2. Создан CLI на `argparse`: режимы `process`, `analyze`, `stats`; аргументы `--min-mm`, `--reference`, `--to-fahrenheit`.
+2. Создан CLI на `argparse`: режимы `process`, `analyze`, `stats`; аргументы `--min-mm`, `--reference`, `--to-fahrenheit`, `--version`.
 3. Реализованы `pathlib`, UTF-8, создание каталогов, коды ошибок и журнал `data/app.log`.
 4. Репозиторий опубликован публично; две feature-ветки слиты в `main` через Pull Request.
 
 ## Тестирование
 
-Команда: `python -m unittest discover tests -v`. При проверке локальной копии и после клонирования репозитория на Windows пройдены **22 теста, OK**. В Windows для запуска использовалась команда `py -m unittest discover tests -v`.
+Команда: `py -m unittest discover tests -v`. При проверке локальной копии и после клонирования репозитория на Windows пройдены **22 теста, OK**.
 
 ## Проверка запуска
 
 Проверены:
 - справка CLI: `py main.py --help`;
+- версия CLI: `py main.py --version` (вывод: `main.py 1.0.0`);
 - `process` с фильтром и `--verbose`;
 - `analyze` с нормализацией давления;
 - `process` с переводом в Фаренгейты;
@@ -63,9 +64,9 @@
 - `feature/refactoring` → [PR #1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1), merge commit `9b37129`.
 - `feature/cli` → [PR #2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2), merge commit `aa93a9a`.
 
-### Фрагмент фактического вывода `git log --graph --oneline --decorate --all`
+### Вывод локальной команды `git log --graph --oneline --decorate --all`
 
-Вывод получен из клонированного репозитория на локальном компьютере:
+Фрагмент истории, полученный в локальном клоне репозитория:
 
 ```text
 * 298d3e2 (HEAD -> main, origin/main, origin/HEAD) docs: record merged feature branches
@@ -90,14 +91,27 @@
 |/
 *   9b37129 Merge pull request #1 from glukozaalina1-cloud/feature/refactoring
 |\
-| * 2f5b558 test: cover WeatherPipeline processing
+| * 2f5b558 (origin/feature/refactoring) test: cover WeatherPipeline processing
 | * 73b7873 test: cover WeatherReport analyzer
 | * 092a486 test: cover retry and call counter decorators
 | * 6cda4cc test: cover transformer factories
 | * 4dddeb8 test: configure test package imports
 | * 589ffb0 refactor: move WeatherPipeline into pipeline module
 | * 1cd6258 refactor: export weather pipeline
-...
+| * 18a57ad refactor: move WeatherReport into analyzers module
+| * 077561d refactor: export weather analyzer
+| * fb60f97 refactor: move decorators into decorators module
+| * 732923d refactor: export public decorators
+| * 9bd02c1 refactor: move closure factories into factories module
+| * f234e5f refactor: export public transformer factories
+| * 0acbf10 refactor: create weathercli package
+|/
+* 14fbf0e chore: declare project dependencies
+* 1be2bb8 docs: add project overview and usage instructions
+* 6b52aac chore: add MIT license
+* 8f57e2d chore: initialize repository with gitignore
 ```
 
-В присланном выводе терминал показал только часть истории до коммита `1cd6258`; многоточие обозначает опущенное продолжение вывода, а не отсутствующие коммиты. В истории видны оба merge-коммита и обе feature-ветки.
+Граф показывает две feature-ветки, их слияние в `main` и последовательность осмысленных коммитов. Ветка `feature/cli` включает CLI, примеры, тесты и исправления; `feature/refactoring` — перенос модулей и тесты.
+
+**Примечание о публикации:** изменения файлов через веб-интерфейс GitHub создают коммиты на GitHub, но сами по себе не подтверждают выполнение команды `git push` из локального терминала. Этот пункт следует считать выполненным только после успешного `git push`.
