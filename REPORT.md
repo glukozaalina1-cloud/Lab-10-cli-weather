@@ -36,4 +36,8 @@
 ```
 
 ## Git и публикация
-Репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Для вывода фактического локального графа выполните `git log --graph --oneline --all` после клонирования.
+Публичный репозиторий: https://github.com/glukozaalina1-cloud/Lab-10-cli-weather. Созданы две feature-ветки и слиты в `main` через Pull Request:
+- `feature/refactoring` → [PR #1](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/1), merge commit `9b37129`.
+- `feature/cli` → [PR #2](https://github.com/glukozaalina1-cloud/Lab-10-cli-weather/pull/2), merge commit `aa93a9a`.
+
+Для вставки вывода именно локальной команды `git log --graph --oneline --all` клонируйте репозиторий и выполните её из его папки.
