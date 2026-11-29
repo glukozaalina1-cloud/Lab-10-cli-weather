@@ -68,5 +68,32 @@ class TestFileHandling(unittest.TestCase):
                 self.assertEqual(main(["-i", str(source), "-o", str(output_dir)]), 2)
 
 
+    def test_process_logs_each_transformer_and_intermediate_size(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.txt"
+            output = Path(directory) / "output.txt"
+            source.write_text("0\\n10", encoding="utf-8")
+            with patch("weathercli.cli.write_log") as logger:
+                code = main([
+                    "-i", str(source), "-o", str(output),
+                    "--to-fahrenheit", "--min-mm", "33",
+                ])
+            self.assertEqual(code, 0)
+            messages = [call.args[1] for call in logger.call_args_list]
+            self.assertTrue(any("Объём после преобразователя celsius_to_fahrenheit: 2" in m for m in messages))
+            self.assertTrue(any("Объём после преобразователя rainfall_filter: 1" in m for m in messages))
+
+    def test_stats_logs_each_metric(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "input.txt"
+            source.write_text("1\\n2\\n2", encoding="utf-8")
+            with patch("weathercli.cli.write_log") as logger:
+                code = main(["-i", str(source), "-m", "stats"])
+            self.assertEqual(code, 0)
+            messages = [call.args[1] for call in logger.call_args_list]
+            self.assertTrue(any("Статистика count: 3" in m for m in messages))
+            self.assertTrue(any("Статистика unique: 2" in m for m in messages))
+
+
 if __name__ == "__main__":
     unittest.main()
