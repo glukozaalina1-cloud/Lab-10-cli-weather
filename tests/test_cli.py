@@ -4,6 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import _bootstrap  # noqa: F401
+
 from weathercli.cli import load_data, main, save_data
 
 
